@@ -6,13 +6,13 @@ import * as db from './db.js'
 //console.log(await db.getTodosbyId())
 
 //remove task
-console.log(await db.removeTask())
+//console.log(await db.removeTask())
 
 //add task
 //console.log(await db.addTask())
 
 //update task
-//console.log(await db.updateTask())
+console.log(await db.updateTask())
 
 //search task
 //console.log(await db.searchTask())
