@@ -7,33 +7,37 @@ export function getTodos() {
   return db('todos').select()
 }
 
-//get Todos by ID
-export async function getTodosbyId(id){
-  return db('todos').select().where('id', id).first()
-}
-
-// Your DB functions go here
-export function close() {
-  db.destroy()
+export function getTodosById(id) {
+  return db('todos').where('id', id).first()
 }
 
 export function removeTask(id) {
-  console.log(id)
   return db('todos').where('id', id).del()
 }
 
 export function addTask(task) {
-  return db('todos').insert(task)
+  return db('todos').insert({
+    task: task,
+    completed: 0,
+  })
 }
 
 export function updateTask(id, task) {
-  return db('todos').where('id', id).update(task)
+  return db('todos').where('id', id).update({
+    task: task,
+  })
 }
 
 export function searchTask(task) {
-  return db('todos').whereLike('task', `%${task}%`)
+  return db('todos').where('task', 'like', `%${task}%`)
 }
 
 export function completeTask(id) {
-  return db('todos').update({ completed: 1 }).where('id', id)
+  return db('todos').where('id', id).update({
+    completed: 1,
+  })
+}
+
+export function close() {
+  return db.destroy()
 }
