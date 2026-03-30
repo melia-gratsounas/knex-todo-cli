@@ -44,7 +44,7 @@ export async function searchingTask(task) {
   }
 }
 
-export async function completedTask(id) {
+export async function deleteTodo(id) {
   if (!id) {
     console.error('The done command requires an ID. e.g. "./todo.js done 1"')
     return
@@ -93,7 +93,7 @@ export async function updatingTask(id, todo) {
   }
 }
 
-export async function completed(id) {
+export async function completedTask(id) {
   if (!id) {
     console.error(
       'The complete command requires an ID. e.g. "./todo.js complete 1"',
