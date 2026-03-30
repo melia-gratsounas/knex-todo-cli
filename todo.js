@@ -9,19 +9,19 @@ switch (cmd) {
     await commands.list()
     break
   case 'done':
-    await commands.done(userInputs[3])
+    await commands.deleteTodo(userInputs[3])
     break
   case 'add':
-    await commands.add(userInputs.slice(3).join(' '))
+    await commands.addNewTask(userInputs.slice(3).join(' '))
     break
   case 'update':
-    await commands.update(userInputs[3], userInputs.slice(4).join(' '))
+    await commands.updatingTask(userInputs[3], userInputs.slice(4).join(' '))
     break
   case 'search':
-    await commands.search(userInputs.slice(3).join(' '))
+    await commands.searchingTask(userInputs.slice(3).join(' '))
     break
   case 'complete':
-    await commands.complete(userInputs[3])
+    await commands.completedTask(userInputs[3])
     break
   default:
     console.log(`I don't understand that command: ${cmd}`)

@@ -23,7 +23,7 @@ export async function list() {
   }
 }
 
-export async function search(task) {
+export async function searchingTask(task) {
   if (!task) {
     console.error(
       'The search command requires a search term. e.g. "./todo.js search \'buy\'"',
@@ -44,7 +44,7 @@ export async function search(task) {
   }
 }
 
-export async function done(id) {
+export async function completedTask(id) {
   if (!id) {
     console.error('The done command requires an ID. e.g. "./todo.js done 1"')
     return
@@ -59,7 +59,7 @@ export async function done(id) {
   }
 }
 
-export async function add(todo) {
+export async function addNewTask(todo) {
   if (!todo) {
     console.error(
       'The add command requires a task description. e.g. "./todo.js add \'buy milk\'"',
@@ -76,7 +76,7 @@ export async function add(todo) {
   }
 }
 
-export async function update(id, todo) {
+export async function updatingTask(id, todo) {
   if (!id || !todo) {
     console.error(
       'The update command requires an ID and a new task description. e.g. "./todo.js update 1 \'buy butter\'"',
@@ -93,7 +93,7 @@ export async function update(id, todo) {
   }
 }
 
-export async function complete(id) {
+export async function completed(id) {
   if (!id) {
     console.error(
       'The complete command requires an ID. e.g. "./todo.js complete 1"',
