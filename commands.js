@@ -8,19 +8,25 @@ import {
   close,
 } from './db.js'
 
-export async function list() {
+async function runCommand(action) {
   try {
+    await action()
+  } catch (err) {
+    logError(err)
+  } finally {
+    close()
+  }
+}
+
+export async function list() {
+  await runCommand(async () => {
     const todos = await getTodos()
     if (todos.length === 0) {
       console.log('The to-do list is currently empty.')
     } else {
       printTodos(todos)
     }
-  } catch (err) {
-    logError(err)
-  } finally {
-    close()
-  }
+  })
 }
 
 export async function searchingTask(task) {
@@ -30,18 +36,15 @@ export async function searchingTask(task) {
     )
     return
   }
-  try {
+
+  await runCommand(async () => {
     const todos = await searchTask(task)
     if (todos.length === 0) {
       console.log(`No tasks found matching: ${task}`)
     } else {
       printTodos(todos)
     }
-  } catch (err) {
-    logError(err)
-  } finally {
-    close()
-  }
+  })
 }
 
 export async function deleteTodo(id) {
@@ -49,14 +52,11 @@ export async function deleteTodo(id) {
     console.error('The done command requires an ID. e.g. "./todo.js done 1"')
     return
   }
-  try {
+
+  await runCommand(async () => {
     await removeTask(id)
     console.log(`Task number ${id} has been deleted.`)
-  } catch (err) {
-    logError(err)
-  } finally {
-    close()
-  }
+  })
 }
 
 export async function addNewTask(todo) {
@@ -66,14 +66,11 @@ export async function addNewTask(todo) {
     )
     return
   }
-  try {
+
+  await runCommand(async () => {
     await addTask(todo)
     console.log(`The task: ${todo} has been added.`)
-  } catch (err) {
-    logError(err)
-  } finally {
-    close()
-  }
+  })
 }
 
 export async function updatingTask(id, todo) {
@@ -83,14 +80,11 @@ export async function updatingTask(id, todo) {
     )
     return
   }
-  try {
+
+  await runCommand(async () => {
     await updateTask(id, todo)
     console.log(`Task number ${id} has been updated to: ${todo}.`)
-  } catch (err) {
-    logError(err)
-  } finally {
-    close()
-  }
+  })
 }
 
 export async function completedTask(id) {
@@ -100,14 +94,11 @@ export async function completedTask(id) {
     )
     return
   }
-  try {
+
+  await runCommand(async () => {
     await completeTask(id)
     console.log(`Task number ${id} has been marked as complete.`)
-  } catch (err) {
-    logError(err)
-  } finally {
-    close()
-  }
+  })
 }
 
 function printTodos(todos) {
